@@ -6,10 +6,23 @@ const RANA_PIPELINE_NODES=[
  {id:'post',number:'04',name:'Post-production',detail:'CGI + AI VFX · editing · sound · AI music',image:'post/3g-final.webp',note:'CGI and AI VFX, the edit, sound design and AI music complete the pipeline.'}
 ];
 
+const RANA_PIPELINE_AI={
+ scan:{tools:'Claude',short:'Folders, filenames & field data',note:'Claude helped organise image folders and filenames, and structure weather, time and location data.',icons:['claude']},
+ unreal:{tools:'Claude MCP · ChatGPT Astra',short:'Python materials & PCG tools',note:'Claude MCP and ChatGPT Astra helped develop Python tools that build materials from selected textures, apply material settings and support custom PCG workflows.',icons:['claude','chatgpt']},
+ pre:{tools:'Claude',short:'Call sheets & team updates',note:'Claude supported call sheets, production data, team messages, updates and notifications.',icons:['claude']},
+ shoot:{tools:'Claude',short:'Records & coordination',note:'Claude supported production records, team updates and notifications during the shoot.',icons:['claude']},
+ post:{tools:'Weave · ElevenLabs',short:'Generated elements & music',note:'Weave AI connected the image and video model workflow for hybrid VFX. ElevenLabs was used for music.',icons:['weavy','elevenlabs']}
+};
+
 function RanaProductionMap({variant=4,layout=0}){
+ const aiReview=new URLSearchParams(location.search).get('pipelineAIReview')==='1';
+ const aiVariant=1;
+ const icons=id=><span className="rpm-ai-icons" aria-hidden="true">{RANA_PIPELINE_AI[id].icons.map(icon=><img key={icon} src={'media/tools/'+icon+'.svg'} alt="" width="20" height="20"/>)}</span>;
+
  const [hovered,setHovered]=React.useState(null),[tapped,setTapped]=React.useState(null),[running,setRunning]=React.useState(false),[reduced,setReduced]=React.useState(()=>matchMedia('(prefers-reduced-motion:reduce)').matches);
  const [geometry,setGeometry]=React.useState({width:1,height:1,paths:[]});
  const root=React.useRef(null),cards=React.useRef({}),measureFrame=React.useRef(0),lightFrame=React.useRef(0),measureLayout=React.useRef(()=>{});
+ React.useEffect(()=>{if(!aiReview)return;const timer=setTimeout(()=>root.current?.closest('section')?.scrollIntoView({behavior:'instant',block:'start'}),900);return()=>clearTimeout(timer)},[]);
  const active=hovered||tapped,current=RANA_PIPELINE_NODES.find(node=>node.id===active);
  React.useLayoutEffect(()=>{
   const graph=root.current;let disposed=false;
@@ -57,18 +70,19 @@ function RanaProductionMap({variant=4,layout=0}){
   const heading=target.querySelector('h2')||target;heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});
   window.scrollTo({top:Math.max(0,top-inset),behavior:reduced?'instant':'smooth'});
  };
- const card=(node,index)=><button key={node.id} ref={el=>cards.current[node.id]=el} type="button" className={'rpm-node rpm-'+node.id} data-node={node.id} data-reveal={hovered===node.id||tapped===node.id} aria-label={'Go to '+node.name+' section'} aria-pressed={active===node.id} onPointerEnter={e=>{if(e.pointerType==='mouse')setHovered(node.id)}} onPointerLeave={()=>{setHovered(null);if(matchMedia('(hover:hover)').matches)setTapped(null)}} onPointerMove={light} onFocus={()=>setHovered(node.id)} onBlur={()=>{setHovered(null);setTapped(null)}} onClick={()=>jump(node.id)} onKeyDown={e=>key(e,index)}>
-  <span className="rpm-node-copy"><strong>{node.name}</strong>{node.id==='post'?<span className="rpm-post-tools">{['CGI + AI VFX','Editing','Sound','AI music'].map(tool=><span key={tool}>{tool}</span>)}</span>:<span className="rpm-detail">{node.detail}</span>}</span>
+ const card=(node,index)=><button key={node.id} ref={el=>cards.current[node.id]=el} type="button" className={'rpm-node rpm-'+node.id} data-node={node.id} data-reveal={hovered===node.id||tapped===node.id} aria-label={'Go to '+node.name+' section'} aria-pressed={active===node.id} onPointerEnter={e=>{if(e.pointerType==='mouse')setHovered(node.id)}} onPointerLeave={()=>{setHovered(null);if(matchMedia('(hover:hover)').matches)setTapped(null)}} onPointerMove={light} onFocus={()=>setHovered(node.id)} onBlur={()=>setHovered(null)} onClick={()=>{setTapped(node.id);jump(node.id)}} onKeyDown={e=>key(e,index)}>
+  <span className="rpm-node-copy"><strong>{node.name}</strong>{node.id==='post'?<span className="rpm-post-tools">{['CGI + AI VFX','Editing','Sound','AI music'].map(tool=><span key={tool}>{tool}</span>)}</span>:<span className="rpm-detail">{node.detail}</span>}<span className="rpm-ai-inline">{icons(node.id)}<span className="rpm-ai-tool">{RANA_PIPELINE_AI[node.id].tools}</span><span className="rpm-ai-task">{RANA_PIPELINE_AI[node.id].short}</span></span>{node.id==='unreal'&&<span className="rpm-model-tool"><img src="media/tools/meshy.png" alt="" aria-hidden="true" width="20" height="20"/><span>Meshy AI</span><span className="rpm-model-task">Model creation</span></span>}</span>
   <img className="rpm-photo" src={'media/projects/Ranasthala/web/'+node.image} alt="" aria-hidden="true" loading="lazy" width="64" height="40"/>
  </button>;
- return <section className="rana-production-map" data-motion={variant} data-layout={layout||undefined} aria-labelledby="rpm-title">
-  <div className="rpm-heading"><div><span className="rpm-eyebrow">Ranasthala</span><h2 id="rpm-title">Production<br/><em>pipeline.</em></h2></div></div>
-  <div className="rpm-graph" ref={root} role="group" aria-label="Ranasthala production pipeline" data-active={active} data-running={running&&!reduced}>
+ return <section className="rana-production-map" data-motion={variant} data-layout={layout||undefined} data-ai-variant={aiVariant||undefined} aria-labelledby="rpm-title">
+  <div className="rpm-heading"><div><h2 id="rpm-title">AI-assisted<br/><em>scan-to-screen pipeline.</em></h2></div></div>
+  <div className="rpm-graph" ref={root} role="group" aria-label="AI-assisted scan-to-screen pipeline" data-active={active} data-running={running&&!reduced}>
    <svg className="rpm-wires" viewBox={`0 0 ${geometry.width} ${geometry.height}`} preserveAspectRatio="none" aria-hidden="true">{geometry.paths.map((path,index)=>{const hot=path.from===active||path.to===active;return <g key={index} data-connection={path.from+'-'+path.to} className={hot?'is-hot':''}><path className="rpm-wire" d={path.d}/><path className="rpm-wire-live" d={path.d}/><circle className="rpm-port" cx={path.a.x} cy={path.a.y} r="3"/><circle className="rpm-port" cx={path.b.x} cy={path.b.y} r="3"/></g>})}</svg>
    {card(RANA_PIPELINE_NODES[0],0)}{card(RANA_PIPELINE_NODES[1],1)}
    <div className={'rpm-vp-group'+(['pre','shoot'].includes(active)?' is-active':'')}><span className="rpm-vp-label">Virtual production</span><div className="rpm-vp-nodes">{card(RANA_PIPELINE_NODES[2],2)}{card(RANA_PIPELINE_NODES[3],3)}</div></div>
    {card(RANA_PIPELINE_NODES[4],4)}
   </div>
+
   <div className={'rpm-readout'+(!current?' is-idle':'')} aria-live="polite"><span>{current?current.name:'\u00a0'}</span><p>{current?.note||'\u00a0'}</p></div>
  </section>;
 }

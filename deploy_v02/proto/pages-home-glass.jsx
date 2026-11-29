@@ -528,7 +528,7 @@ function ContactTeaser({ go }) {
           </NavLink>
           <a href="documents/Kiran_Banda_Resume_2026.pdf" download="Kiran_Banda_Resume_2026.pdf" {...useCursorLabel('download', 'link')}
             style={{ display: 'inline-block', padding: '18px 40px', border: `1px solid var(--hair)`, color: 'var(--ink)', fontFamily: 'var(--mono)', fontSize: 13, letterSpacing: 2, textTransform: 'uppercase', cursor: 'none' }}>
-            résumé · pdf &nbsp;↓
+            resume · pdf &nbsp;↓
           </a>
         </div>
       </Reveal>

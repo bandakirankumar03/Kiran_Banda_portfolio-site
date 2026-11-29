@@ -268,7 +268,6 @@ function Nav() {
     { k: 'work',    l: 'Work' },
     { k: 'about',   l: 'About' },
     { k: 'contact', l: 'Contact' },
-    { k: 'resume', l: 'Résumé', href: 'documents/Kiran_Banda_Resume_2026.pdf' },
   ];
   return (
     <React.Fragment>
@@ -329,7 +328,7 @@ function Footer() {
     { k: 'work',    l: 'Work' },
     { k: 'about',   l: 'About' },
     { k: 'contact', l: 'Contact' },
-    { k: 'resume', l: 'Résumé', href: 'documents/Kiran_Banda_Resume_2026.pdf' },
+    { k: 'resume', l: 'Resume', href: 'documents/Kiran_Banda_Resume_2026.pdf' },
   ];
   return (
     <div style={{

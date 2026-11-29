@@ -115,8 +115,8 @@ const PROJECT_ORDER=['ranasthala','xr02-1920s-nyc','xr01-chinese-temple','rainy-
 PROJECTS.sort((a,b)=>PROJECT_ORDER.indexOf(a.slug)-PROJECT_ORDER.indexOf(b.slug));
 PROJECTS.forEach((p,i)=>{p.n=String(i+1).padStart(2,'0')});
 const ONGOING = [
-  { title: 'Ranasthala', pct: 80, status: 'Sound design in progress', note: 'The picture is ready. Now shaping the sound.' },
-  { title: 'AI + 3DGS for virtual production', pct: null, status: 'Research in progress', note: 'Researching how AI and 3D Gaussian splatting connect to virtual production.' },
+  { title: 'Ranasthala', pct: 90, status: 'Sound design in progress', note: 'The picture is ready. Now shaping the sound.' },
+  { title: 'AI + 3DGS for virtual production', pct: 20, status: 'Scanned · Processing splats', note: 'Scanning complete. Processing the captured images into 3D Gaussian splats.' },
 ];
 
 // interests: tech + events the artist follows
@@ -445,3 +445,6 @@ const CASE_EXTRAS = {
 };
 
 Object.assign(window, { SCENES, PROJECTS, CASE_EXTRAS, ONGOING, INTERESTS, SKILLS, HOBBIES, MOVIES, GALLERY, EDUCATION, EXPERIENCE, CERTIFICATES });
+
+// Ranasthala post-production tools and models.
+const RANA_POST_AI_MODELS=['Weave AI','Seedance 2.5','Kling 4.0','Google Nano Banana Pro','FLUX','Luma','ElevenLabs · music'];

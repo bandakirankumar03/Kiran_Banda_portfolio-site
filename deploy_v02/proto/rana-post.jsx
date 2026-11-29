@@ -62,7 +62,7 @@ function RanaPostProduction({onInspect}){
  ];
  const params=new URLSearchParams(location.search);
  React.useEffect(()=>{if(params.get('aiPreview')!=='1')return;let alive=true;const reveal=()=>{if(alive)document.querySelector('.rpd-ai')?.scrollIntoView({block:'start',behavior:'instant'})};document.fonts?.ready.then(reveal);const timer=setTimeout(reveal,350);return()=>{alive=false;clearTimeout(timer)}},[]);
- return <div className="rn-post rpd rpd-expanded" id="post-production"><style>{RANA_POST_STYLE}</style><div className="rpd-heading"><h2>From take<br/><em>to final frame.</em></h2><p className="rpd-intro">Testing traditional VFX and AI hybrid VFX.</p></div>
+ return <div className="rn-post rpd rpd-expanded" id="post-production"><style>{RANA_POST_STYLE}</style><div className="rpd-heading"><h2>From take<br/><em>to final frame.</em></h2><p className="rpd-intro">Testing traditional VFX and AI hybrid VFX.</p></div><details className="rpd-ai-tool-list"><summary>AI tools &amp; models</summary><ul>{RANA_POST_AI_MODELS.map(name=><li key={name}>{name}</li>)}</ul></details>
   <section className="rpd-category" aria-label="CGI VFX"><header><h3>CGI VFX.</h3></header><div className="rpd-four-grid">{cgi.map(item=><RanaVFXExample key={item.title} items={[item]} kind="CGI" onInspect={onInspect}/>)}</div><p className="rpd-tradeoff">Slower to build. More control over the final quality.</p></section>
   <section className="rpd-category rpd-ai" aria-label="AI VFX"><header><h3>AI VFX.</h3></header><div className="rpd-four-grid">{ai.map(items=><RanaVFXExample key={items[0].title} items={items} kind="AI" onInspect={onInspect}/>)}</div><p className="rpd-tradeoff">Faster to explore. Less predictable, with limited control.</p></section>
  </div>;
