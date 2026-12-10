@@ -405,8 +405,8 @@ function OngoingCard({ o }) {
   const [h, setH] = React.useState(false);
   const hover = useCursorLabel('', 'default');
   return (
-    <div className="ongoing-card" ref={ref} {...hover} onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)}
-      style={{ border: `1px solid var(--hair)`, padding: 26, position: 'relative', overflow: 'hidden', cursor: 'none',
+    <a className="ongoing-card" href={'#/case/'+o.slug} ref={ref} {...hover} onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)}
+      style={{ display:'block',color:'inherit',textDecoration:'none',border: `1px solid var(--hair)`, padding: 26, position: 'relative', overflow: 'hidden', cursor: 'none',
         borderColor: h ? 'rgba(var(--accent-rgb,215,184,125),0.4)' : 'var(--hair)', transition: 'border-color .3s' }}>
       <div aria-hidden style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
@@ -425,7 +425,7 @@ function OngoingCard({ o }) {
         <div className="ongoing-fill" style={{ width: `${o.pct}%` }} />
         <span className="ongoing-dot" aria-hidden="true" style={{ left: `${o.pct}%` }} />
       </div>}
-    </div>
+    </a>
   );
 }
 

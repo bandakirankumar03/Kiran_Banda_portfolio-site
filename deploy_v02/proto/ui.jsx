@@ -341,14 +341,12 @@ function Footer() {
             {p.l}
           </NavLink>
         ))}
-        <button className="footer-back-top" type="button" onClick={() => window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})} style={{font:'inherit',fontSize:11,letterSpacing:1,textTransform:'uppercase',color:'var(--special)',background:'linear-gradient(140deg,#ffffff0c,transparent)',border:'1px solid var(--special)',borderRadius:999,padding:'11px 18px',minHeight:44,cursor:'pointer',boxShadow:'inset 0 1px #ffffff25,0 6px 18px #0003'}}>Back to top</button>
       </nav>
       <div style={{
-        display: 'grid', gridTemplateColumns: useBP() === 'mobile' ? '1fr' : 'repeat(3, 1fr)',
+        display: 'grid', gridTemplateColumns: useBP() === 'mobile' ? '1fr' : 'repeat(2, 1fr)',
         gap: 'clamp(12px,3vw,24px)', alignItems: 'center', padding: 'clamp(14px,3vw,20px) var(--pad)',
         textAlign: useBP() === 'mobile' ? 'center' : 'left',
       }}>
-        <span>Kiran Banda · © 2026</span>
         <NavLink href="mailto:bandakirankumar03@gmail.com" style={{ textAlign: 'center', display: 'block' }}>bandakirankumar03@gmail.com</NavLink>
         <div style={{ display: 'flex', gap: 'clamp(12px,3vw,22px)', justifyContent: useBP() === 'mobile' ? 'center' : 'flex-end', flexWrap: 'wrap' }}>
           {['LinkedIn', 'Polycam'].map((s) => (
