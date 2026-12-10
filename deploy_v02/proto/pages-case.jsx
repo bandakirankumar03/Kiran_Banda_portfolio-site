@@ -754,31 +754,9 @@ function ClosingNote({ text, title }) {
   );
 }
 
-// prev / next with thumbnails
-function CaseFooterNav({ p, prev, next, go }) {
-  const item = (label, pp, right) => (
-    <div className="case-footer-item" {...useCursorLabel(pp.title.toLowerCase(), 'link')} onClick={() => go({ name: 'case', slug: pp.slug })}
-      style={{ display: 'flex', alignItems: 'center', gap: 22, cursor: 'none', flexDirection: right ? 'row-reverse' : 'row' }}>
-      <span style={{
-        width: 44, height: 44, borderRadius: '50%', border: '1px solid var(--hair)', flex: '0 0 auto',
-        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-        fontFamily: 'var(--mono)', fontSize: 14, color: 'var(--accent)',
-      }}>{right ? '→' : '←'}</span>
-      <div style={{ width: 140, flex: '0 0 auto', overflow: 'hidden', borderRadius: RADIUS }}>
-        <Scene tone={pp.tone} image={pp.hero} poster={pp.hero} style={{ aspectRatio: '16 / 10', width: '100%' }} />
-      </div>
-      <div style={{ textAlign: right ? 'right' : 'left' }}>
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 13, letterSpacing: 2.5, textTransform: 'uppercase', color: 'var(--dim)' }}>{label}</div>
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 14, letterSpacing: 1.4, textTransform: 'uppercase', color: 'var(--lab-ink,#f2ede3)', marginTop: 8 }}>{pp.title}</div>
-      </div>
-    </div>
-  );
-  return (
-    <><ProjectTakeaway p={p}/><div className="case-footer-nav" style={{ borderTop: 'none', padding: '32px var(--pad) clamp(48px,8vw,90px)', display: 'flex', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap' }}>
-      {item('previous', prev, false)}
-      {item('next', next, true)}
-    </div></>
-  );
+// Shared site navigation at the end of each case study.
+function CaseFooterNav({ p }) {
+  return <><ProjectTakeaway p={p}/><Footer/></>;
 }
 
 function XRCasePage({p,x,prev,next,go}) {
