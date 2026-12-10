@@ -30,6 +30,7 @@ function App() {
     window.addEventListener('wheel',wheel,{passive:false});window.addEventListener('pointerdown',stop,{capture:true});window.addEventListener('keydown',stop);
     return()=>{stop();window.removeEventListener('wheel',wheel);window.removeEventListener('pointerdown',stop,{capture:true});window.removeEventListener('keydown',stop)};
   },[route.name,route.slug]);
+  const motionExperiment=new URLSearchParams(location.search).get('motionPreview')!=='0';
   const [leaving,setLeaving]=React.useState(false);
   const navigationTimer=React.useRef(null);
   const currentRoute=React.useRef(route);
@@ -98,7 +99,8 @@ function App() {
           <div className="site-reveal" inert={!introDone?'':undefined} aria-hidden={!introDone?true:undefined} style={{opacity:introDone||introRevealing?1:.22,filter:introDone?'none':introRevealing?'blur(0px)':'blur(8px)',transition:'opacity 900ms ease,filter 1100ms ease'}}>
             <Nav />
             <div key={route.name+':' +(route.slug || '')} className={'site-page route-arrival site-page-' + route.name+(leaving?' route-leaving':'')} aria-busy={leaving}>{page}</div>
-            <FloatingSurfaces routeKey={route.name+':'+(route.slug||'')}/><HeadlineMotion routeKey={route.name+':' +(route.slug || '')}/><SiteScrollMotion routeKey={route.name+':' +(route.slug || '')}/><CaseImageInteraction routeKey={route.name+':' +(route.slug || '')}/>
+            {!motionExperiment&&<FloatingSurfaces routeKey={route.name+':'+(route.slug||'')}/>}<HeadlineMotion routeKey={route.name+':' +(route.slug || '')}/>{!motionExperiment&&<SiteScrollMotion routeKey={route.name+':' +(route.slug || '')}/>}<CaseImageInteraction routeKey={route.name+':' +(route.slug || '')}/>
+            <ExtremeMotionPreview routeKey={route.name+':'+(route.slug||'')}/>
             <ChapterGuide route={route} routeKey={route.name+':'+(route.slug||'')}/>
 
           </div>

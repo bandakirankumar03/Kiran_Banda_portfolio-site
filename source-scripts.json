@@ -29,5 +29,6 @@
   "proto/portrait-options.jsx",
   "proto/chapter-guide.jsx",
   "proto/signature-palette.jsx",
+  "proto/extreme-motion-preview.jsx",
   "proto/app-release.jsx"
 ]
