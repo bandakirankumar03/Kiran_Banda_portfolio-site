@@ -37,7 +37,7 @@ const SCENES = {
 // 2 VP + 4 environment + 1 photogrammetry + 1 VFX reel = 8 entries
 const PROJECTS = [
   {
-    slug:'savannah-3dgs', title:'Savannah / 3DGS Study', role:'Capture · Gaussian splatting · Unreal research',
+    slug:'savannah-3dgs', title:'3DGS to Virtual Production Study', role:'Capture · Gaussian splatting · Unreal research',
     kind:'In progress · 3DGS', kindShort:'3DGS', year:'2026', tone:'studio',
     hero:'media/projects/savannah-3dgs/savannah-capture.webp',
     tags:['3D Gaussian Splatting','Unreal Engine','AI-assisted frame extraction'],
@@ -125,7 +125,7 @@ PROJECTS.sort((a,b)=>PROJECT_ORDER.indexOf(a.slug)-PROJECT_ORDER.indexOf(b.slug)
 PROJECTS.forEach((p,i)=>{p.n=String(i+1).padStart(2,'0')});
 const ONGOING = [
   { title: 'Ranasthala', slug:'ranasthala', pct: 90, status: 'Sound design in progress', note: 'The picture is ready. Now shaping the sound.' },
-  { title: 'AI + 3DGS for virtual production', slug:'savannah-3dgs', pct: 20, status: 'Scanned · Processing splats', note: 'Savannah, Georgia. About 1,500 images captured; image processing in progress.' },
+  { title: 'AI + 3DGS for virtual production', slug:'savannah-3dgs', pct: 20, status: 'Splat training in progress', note: 'About 1,500 images captured. The splats are training now.' },
 ];
 
 // interests: tech + events the artist follows

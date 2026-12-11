@@ -121,6 +121,8 @@ const PROJECT_TOOL_MARKS = {
   'RealityScan':{file:'realityscan.svg'},
   'RealityCapture':{file:'realitycapture.svg'},
   'Claude':{file:'claude.svg'},
+  'Postshot':{textOnly:true},
+  'LichtFeld Studio':{textOnly:true},
   'Meshy AI':{file:'meshy.png'},
   'Weavy AI':{file:'weavy.svg'},
   'ElevenLabs':{file:'elevenlabs.svg'},
@@ -141,7 +143,7 @@ const PROJECT_TOOL_MARKS = {
   'EmberGen':{file:'embergen.svg'},
 };
 const PROJECT_TOOLSETS = {
- 'savannah-3dgs':['Unreal Engine'],
+ 'savannah-3dgs':['Claude','Unreal Engine','RealityScan','Postshot','LichtFeld Studio'],
  'xr01-chinese-temple':['Unreal Engine','Gaea','Fab'],
  'ranasthala':[{name:'Unreal Engine',detail:'PCG'},'Blender','Lightroom CC','RealityScan','Meshy AI','DaVinci Resolve','Weavy AI','Claude',{name:'ElevenLabs',detail:'Music'}],
  'xr02-1920s-nyc':['Unreal Engine','Blender','Sony mocopi','XYN'],
@@ -158,7 +160,7 @@ function SoftwareMarks({ list=[] }) {
  });
  return <div className="project-tool-logos" aria-label="Applications used">
    {tools.map(tool=>{const mark=PROJECT_TOOL_MARKS[tool.name],label=tool.name+(tool.detail?' · '+tool.detail:'');return <span key={tool.name} className={'project-tool-mark'+(mark.wide?' project-tool-wide':'')+(mark.light?' project-tool-light':'')} role="img" tabIndex={0} aria-label={label} title={label}>
-     <img src={'media/tools/'+mark.file} alt="" aria-hidden="true" loading="lazy" width={mark.wide?76:40} height="40"/>
+     {mark.textOnly?<span style={{font:'12px/1.4 var(--mono)',color:'var(--ink)',padding:'8px 10px',border:'1px solid var(--hair)',borderRadius:8,whiteSpace:'nowrap'}}>{tool.name}</span>:<img src={'media/tools/'+mark.file} alt="" aria-hidden="true" loading="lazy" width={mark.wide?76:40} height="40"/>}
      <span className="project-tool-tooltip" aria-hidden="true">{label}</span>
    </span>})}
  </div>;
